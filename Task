@@ -1,0 +1,1311 @@
+W7S1T1 – Python-FSD
+Task 1 – Employee Management
+
+Project Name: Company
+
+Commands:
+django-admin startproject Company
+cd Company
+python manage.py startapp Employee
+python manage.py startapp Department
+
+Add in settings.py:
+'Employee',
+'Department',
+
+Employee/views.py
+-----------------
+from django.http import HttpResponse
+
+def employee_view(request):
+    return HttpResponse("This is Employee")
+
+Employee/urls.py
+----------------
+from django.urls import path
+from .views import employee_view
+
+urlpatterns = [
+    path('', employee_view),
+]
+
+Department/views.py
+-------------------
+from django.http import HttpResponse
+
+def department_view(request):
+    return HttpResponse("This is Department")
+
+Department/urls.py
+------------------
+from django.urls import path
+from .views import department_view
+
+urlpatterns = [
+    path('', department_view),
+]
+
+Company/urls.py
+---------------
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('employee/', include('Employee.urls')),
+    path('department/', include('Department.urls')),
+]
+
+------------------------------------------------------------
+
+Task 2 – Hospital Management
+
+Project Name: Hospital
+
+Commands:
+django-admin startproject Hospital
+cd Hospital
+python manage.py startapp Doctor
+python manage.py startapp Patient
+
+Add in settings.py:
+'Doctor',
+'Patient',
+
+Doctor/views.py
+---------------
+from django.http import HttpResponse
+
+def doctor_view(request):
+    return HttpResponse("This is Doctor")
+
+Doctor/urls.py
+--------------
+from django.urls import path
+from .views import doctor_view
+
+urlpatterns = [
+    path('', doctor_view),
+]
+
+Patient/views.py
+----------------
+from django.http import HttpResponse
+
+def patient_view(request):
+    return HttpResponse("This is Patient")
+
+Patient/urls.py
+---------------
+from django.urls import path
+from .views import patient_view
+
+urlpatterns = [
+    path('', patient_view),
+]
+
+Hospital/urls.py
+----------------
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('doctor/', include('Doctor.urls')),
+    path('patient/', include('Patient.urls')),
+]
+
+------------------------------------------------------------
+
+Task 3 – E-Commerce
+
+Project Name: Shopping
+
+Commands:
+django-admin startproject Shopping
+cd Shopping
+python manage.py startapp Products
+python manage.py startapp Orders
+
+Add in settings.py:
+'Products',
+'Orders',
+
+Products/views.py
+-----------------
+from django.http import HttpResponse
+
+def products_view(request):
+    return HttpResponse("Welcome to Products")
+
+Products/urls.py
+----------------
+from django.urls import path
+from .views import products_view
+
+urlpatterns = [
+    path('', products_view),
+]
+
+Orders/views.py
+---------------
+from django.http import HttpResponse
+
+def orders_view(request):
+    return HttpResponse("Welcome to Orders")
+
+Orders/urls.py
+--------------
+from django.urls import path
+from .views import orders_view
+
+urlpatterns = [
+    path('', orders_view),
+]
+
+Shopping/urls.py
+----------------
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('products/', include('Products.urls')),
+    path('orders/', include('Orders.urls')),
+]
+
+------------------------------------------------------------
+
+Task 4 – Library Management
+
+Project Name: Library
+
+Commands:
+django-admin startproject Library
+cd Library
+python manage.py startapp Books
+python manage.py startapp Members
+
+Add in settings.py:
+'Books',
+'Members',
+
+Books/views.py
+--------------
+from django.http import HttpResponse
+
+def books_view(request):
+    return HttpResponse("Book Information")
+
+Books/urls.py
+-------------
+from django.urls import path
+from .views import books_view
+
+urlpatterns = [
+    path('', books_view),
+]
+
+Members/views.py
+----------------
+from django.http import HttpResponse
+
+def members_view(request):
+    return HttpResponse("Member Information")
+
+Members/urls.py
+---------------
+from django.urls import path
+from .views import members_view
+
+urlpatterns = [
+    path('', members_view),
+]
+
+Library/urls.py
+---------------
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('books/', include('Books.urls')),
+    path('members/', include('Members.urls')),
+]
+
+------------------------------------------------------------
+
+Task 5 – Online Course Portal
+
+Project Name: Learning
+
+Commands:
+django-admin startproject Learning
+cd Learning
+python manage.py startapp Courses
+python manage.py startapp Students
+python manage.py startapp Trainers
+
+Add in settings.py:
+'Courses',
+'Students',
+'Trainers',
+
+Courses/views.py
+----------------
+from django.http import HttpResponse
+
+def courses_view(request):
+    return HttpResponse("Available Courses")
+
+Courses/urls.py
+---------------
+from django.urls import path
+from .views import courses_view
+
+urlpatterns = [
+    path('', courses_view),
+]
+
+Students/views.py
+-----------------
+from django.http import HttpResponse
+
+def students_view(request):
+    return HttpResponse("Student Dashboard")
+
+Students/urls.py
+----------------
+from django.urls import path
+from .views import students_view
+
+urlpatterns = [
+    path('', students_view),
+]
+
+Trainers/views.py
+-----------------
+from django.http import HttpResponse
+
+def trainers_view(request):
+    return HttpResponse("Trainer Dashboard")
+
+Trainers/urls.py
+----------------
+from django.urls import path
+from .views import trainers_view
+
+urlpatterns = [
+    path('', trainers_view),
+]
+
+Learning/urls.py
+----------------
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('courses/', include('Courses.urls')),
+    path('students/', include('Students.urls')),
+    path('trainers/', include('Trainers.urls')),
+]
+
+------------------------------------------------------------
+
+Task 6 – Banking System
+
+Project Name: Bank
+
+Commands:
+django-admin startproject Bank
+cd Bank
+python manage.py startapp Accounts
+python manage.py startapp Loans
+python manage.py startapp Transactions
+
+Add in settings.py:
+'Accounts',
+'Loans',
+'Transactions',
+
+Accounts/views.py
+-----------------
+from django.http import HttpResponse
+
+def accounts_view(request):
+    return HttpResponse("Account Details")
+
+Accounts/urls.py
+----------------
+from django.urls import path
+from .views import accounts_view
+
+urlpatterns = [
+    path('', accounts_view),
+]
+
+Loans/views.py
+--------------
+from django.http import HttpResponse
+
+def loans_view(request):
+    return HttpResponse("Loan Details")
+
+Loans/urls.py
+-------------
+from django.urls import path
+from .views import loans_view
+
+urlpatterns = [
+    path('', loans_view),
+]
+
+Transactions/views.py
+---------------------
+from django.http import HttpResponse
+
+def transactions_view(request):
+    return HttpResponse("Transaction History")
+
+Transactions/urls.py
+--------------------
+from django.urls import path
+from .views import transactions_view
+
+urlpatterns = [
+    path('', transactions_view),
+]
+
+Bank/urls.py
+------------
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('accounts/', include('Accounts.urls')),
+    path('loans/', include('Loans.urls')),
+    path('transactions/', include('Transactions.urls')),
+]
+
+------------------------------------------------------------
+
+Task 7 – School Management
+
+Project Name: School
+
+Commands:
+django-admin startproject School
+cd School
+python manage.py startapp Students
+python.manage.py startapp Teachers
+python manage.py startapp Classes
+
+Add in settings.py:
+'Students',
+'Teachers',
+'Classes',
+
+Students/views.py
+-----------------
+from django.http import HttpResponse
+
+def students_view(request):
+    return HttpResponse("Student Information")
+
+Students/urls.py
+----------------
+from django.urls import path
+from .views import students_view
+
+urlpatterns = [
+    path('', students_view),
+]
+
+Teachers/views.py
+-----------------
+from django.http import HttpResponse
+
+def teachers_view(request):
+    return HttpResponse("Teacher Information")
+
+Teachers/urls.py
+----------------
+from django.urls import path
+from .views import teachers_view
+
+urlpatterns = [
+    path('', teachers_view),
+]
+
+Classes/views.py
+----------------
+from django.http import HttpResponse
+
+def classes_view(request):
+    return HttpResponse("Class Information")
+
+Classes/urls.py
+---------------
+from django.urls import path
+from .views import classes_view
+
+urlpatterns = [
+    path('', classes_view),
+]
+
+School/urls.py
+--------------
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('students/', include('Students.urls')),
+    path('teachers/', include('Teachers.urls')),
+    path('classes/', include('Classes.urls')),
+]
+
+------------------------------------------------------------
+
+Task 8 – Food Delivery
+
+Project Name: FoodDelivery
+
+Commands:
+django-admin startproject FoodDelivery
+cd FoodDelivery
+python manage.py startapp Restaurants
+python manage.py startapp Menu
+python manage.py startapp Orders
+
+Add in settings.py:
+'Restaurants',
+'Menu',
+'Orders',
+
+Restaurants/views.py
+--------------------
+from django.http import HttpResponse
+
+def restaurants_view(request):
+    return HttpResponse("Restaurant List")
+
+Restaurants/urls.py
+-------------------
+from django.urls import path
+from .views import restaurants_view
+
+urlpatterns = [
+    path('', restaurants_view),
+]
+
+Menu/views.py
+-------------
+from django.http import HttpResponse
+
+def menu_view(request):
+    return HttpResponse("Food Menu")
+
+Menu/urls.py
+------------
+from django.urls import path
+from .views import menu_view
+
+urlpatterns = [
+    path('', menu_view),
+]
+
+Orders/views.py
+---------------
+from django.http import HttpResponse
+
+def orders_view(request):
+    return HttpResponse("Order Details")
+
+Orders/urls.py
+--------------
+from django.urls import path
+from .views import orders_view
+
+urlpatterns = [
+    path('', orders_view),
+]
+
+FoodDelivery/urls.py
+--------------------
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('restaurants/', include('Restaurants.urls')),
+    path('menu/', include('Menu.urls')),
+    path('orders/', include('Orders.urls')),
+]
+
+Run every project:
+python manage.py makemigrations
+python manage.py migrate
+python manage.py runserver
+
+W7S1T1 – College Management System
+
+=========================================================
+STEP 1: Create Project
+=========================================================
+
+Commands:
+
+django-admin startproject College
+cd College
+python manage.py startapp Student
+python manage.py startapp Faculty
+
+=========================================================
+STEP 2: Add Apps in settings.py
+=========================================================
+
+INSTALLED_APPS = [
+    ...
+    'Student',
+    'Faculty',
+]
+
+=========================================================
+STEP 3: Student App
+=========================================================
+
+Student/views.py
+
+from django.http import HttpResponse, JsonResponse
+from django.shortcuts import render
+
+def student(request):
+    return HttpResponse("This is Student")
+
+def student_details(request):
+    return HttpResponse("Student Details Page")
+
+def student_profile(request):
+    return HttpResponse("Student Profile Page")
+
+# Dynamic URL
+def student_id(request, id):
+    return HttpResponse(f"Student ID : {id}")
+
+# JSON Response
+def student_json(request):
+    return JsonResponse({
+        "message": "Welcome to Student App"
+    })
+
+# HTML Response
+def student_home(request):
+    return render(request, "student_home.html")
+
+
+=========================================================
+Student/urls.py
+=========================================================
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.student),
+    path('details/', views.student_details),
+    path('profile/', views.student_profile),
+    path('<int:id>/', views.student_id),
+    path('json/', views.student_json),
+    path('home/', views.student_home),
+]
+
+=========================================================
+STEP 4: Faculty App
+=========================================================
+
+Faculty/views.py
+
+from django.http import HttpResponse, JsonResponse
+from django.shortcuts import render
+
+def faculty(request):
+    return HttpResponse("This is Faculty")
+
+def faculty_details(request):
+    return HttpResponse("Faculty Details Page")
+
+def faculty_profile(request):
+    return HttpResponse("Faculty Profile Page")
+
+# Dynamic URL
+def faculty_name(request, name):
+    return HttpResponse(f"Faculty Name : {name}")
+
+# JSON Response
+def faculty_json(request):
+    return JsonResponse({
+        "message": "Welcome to Faculty App"
+    })
+
+# HTML Response
+def faculty_home(request):
+    return render(request, "faculty_home.html")
+
+
+=========================================================
+Faculty/urls.py
+=========================================================
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.faculty),
+    path('details/', views.faculty_details),
+    path('profile/', views.faculty_profile),
+    path('<str:name>/', views.faculty_name),
+    path('json/', views.faculty_json),
+    path('home/', views.faculty_home),
+]
+
+=========================================================
+STEP 5: Project URLs
+=========================================================
+
+College/urls.py
+
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('student/', include('Student.urls')),
+    path('faculty/', include('Faculty.urls')),
+]
+
+=========================================================
+STEP 6: Templates
+=========================================================
+
+Create folders:
+
+Student/
+    templates/
+        student_home.html
+
+Faculty/
+    templates/
+        faculty_home.html
+
+=========================================================
+student_home.html
+=========================================================
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Home</title>
+</head>
+<body>
+    <h1>Student Home Page</h1>
+</body>
+</html>
+
+=========================================================
+faculty_home.html
+=========================================================
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Home</title>
+</head>
+<body>
+    <h1>Faculty Home Page</h1>
+</body>
+</html>
+
+=========================================================
+Expected Folder Structure
+=========================================================
+
+College/
+│── manage.py
+│
+├── College/
+│   ├── settings.py
+│   ├── urls.py
+│
+├── Student/
+│   ├── views.py
+│   ├── urls.py
+│   ├── templates/
+│   │     └── student_home.html
+│
+└── Faculty/
+    ├── views.py
+    ├── urls.py
+    ├── templates/
+    │     └── faculty_home.html
+
+=========================================================
+Run Commands
+=========================================================
+
+python manage.py makemigrations
+python manage.py migrate
+python manage.py runserver
+
+=========================================================
+Output URLs
+=========================================================
+
+http://127.0.0.1:8000/student/
+→ This is Student
+
+http://127.0.0.1:8000/student/details/
+→ Student Details Page
+
+http://127.0.0.1:8000/student/profile/
+→ Student Profile Page
+
+http://127.0.0.1:8000/student/101/
+→ Student ID : 101
+
+http://127.0.0.1:8000/student/json/
+→ {"message":"Welcome to Student App"}
+
+http://127.0.0.1:8000/student/home/
+→ Student Home Page
+
+http://127.0.0.1:8000/faculty/
+→ This is Faculty
+
+http://127.0.0.1:8000/faculty/details/
+→ Faculty Details Page
+
+http://127.0.0.1:8000/faculty/profile/
+→ Faculty Profile Page
+
+http://127.0.0.1:8000/faculty/Rahul/
+→ Faculty Name : Rahul
+
+http://127.0.0.1:8000/faculty/json/
+→ {"message":"Welcome to Faculty App"}
+
+http://127.0.0.1:8000/faculty/home/
+→ Faculty Home Page
+
+Task – Hospital Management System (Templates + REST API Without Database)
+
+=====================================================
+STEP 1: Create Project
+=====================================================
+
+Commands
+
+django-admin startproject Hospital
+cd Hospital
+python manage.py startapp Doctor
+python manage.py startapp Patient
+
+=====================================================
+STEP 2: Register Apps
+=====================================================
+
+Hospital/settings.py
+
+INSTALLED_APPS = [
+    ...
+    'Doctor',
+    'Patient',
+]
+
+=====================================================
+STEP 3: Doctor App
+=====================================================
+
+Doctor/views.py
+
+from django.shortcuts import render
+from django.http import HttpResponse, JsonResponse
+
+# Templates
+
+def doctor(request):
+    return render(request, "doctor.html")
+
+def doctor_details(request):
+    return render(request, "doctor_details.html")
+
+def doctor_profile(request):
+    return render(request, "doctor_profile.html")
+
+def doctor_contact(request):
+    return render(request, "doctor_contact.html")
+
+# Dynamic URLs
+
+def doctor_id(request, id):
+    return HttpResponse(f"Doctor ID : {id}")
+
+def doctor_name(request, name):
+    return HttpResponse(f"Doctor Name : {name}")
+
+# APIs
+
+def doctor_api(request):
+    return JsonResponse({
+        "message":"Welcome to Doctor API"
+    })
+
+def doctor_api_details(request):
+    return JsonResponse({
+        "doctor_id":"D101",
+        "doctor_name":"Dr. Ramesh Kumar",
+        "specialization":"Cardiologist",
+        "experience":"12 Years",
+        "hospital":"City Hospital"
+    })
+
+def add_doctor(request):
+    if request.method=="POST":
+        return JsonResponse({
+            "message":"Doctor Added Successfully"
+        })
+
+def update_doctor(request):
+    if request.method=="PUT":
+        return JsonResponse({
+            "message":"Doctor Updated Successfully"
+        })
+
+def delete_doctor(request):
+    if request.method=="DELETE":
+        return JsonResponse({
+            "message":"Doctor Deleted Successfully"
+        })
+
+=====================================================
+Doctor/urls.py
+=====================================================
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+
+    path('', views.doctor),
+
+    path('details/', views.doctor_details),
+
+    path('profile/', views.doctor_profile),
+
+    path('contact/', views.doctor_contact),
+
+    path('<int:id>/', views.doctor_id),
+
+    path('<str:name>/', views.doctor_name),
+
+    path('api/', views.doctor_api),
+
+    path('api/details/', views.doctor_api_details),
+
+    path('api/add/', views.add_doctor),
+
+    path('api/update/', views.update_doctor),
+
+    path('api/delete/', views.delete_doctor),
+
+]
+
+=====================================================
+Doctor Templates
+=====================================================
+
+doctor.html
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctor Home</title>
+</head>
+<body>
+
+<h1>Hospital Management System</h1>
+
+<h2>Welcome to Doctor Module</h2>
+
+</body>
+</html>
+
+
+doctor_details.html
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctor Details</title>
+</head>
+<body>
+
+<h2>Doctor Details</h2>
+
+<p>Doctor ID : D101</p>
+
+<p>Doctor Name : Dr. Ramesh Kumar</p>
+
+<p>Specialization : Cardiologist</p>
+
+<p>Experience : 12 Years</p>
+
+<p>Hospital : City Hospital</p>
+
+</body>
+</html>
+
+
+doctor_profile.html
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctor Profile</title>
+</head>
+<body>
+
+<h2>Doctor Profile</h2>
+
+<p>Qualification : MBBS, MD</p>
+
+<p>Department : Cardiology</p>
+
+<p>Available : Monday - Saturday</p>
+
+<p>Timing : 9 AM - 5 PM</p>
+
+</body>
+</html>
+
+
+doctor_contact.html
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Doctor Contact</title>
+</head>
+<body>
+
+<h2>Doctor Contact</h2>
+
+<p>Email : ramesh@hospital.com</p>
+
+<p>Phone : 9876543210</p>
+
+</body>
+</html>
+
+=====================================================
+STEP 4: Patient App
+=====================================================
+
+Patient/views.py
+
+from django.shortcuts import render
+from django.http import HttpResponse, JsonResponse
+
+# Templates
+
+def patient(request):
+    return render(request, "patient.html")
+
+def patient_details(request):
+    return render(request, "patient_details.html")
+
+def patient_report(request):
+    return render(request, "patient_report.html")
+
+def patient_bill(request):
+    return render(request, "patient_bill.html")
+
+# Dynamic URLs
+
+def patient_id(request, id):
+    return HttpResponse(f"Patient ID : {id}")
+
+def patient_name(request, name):
+    return HttpResponse(f"Patient Name : {name}")
+
+# APIs
+
+def patient_api(request):
+    return JsonResponse({
+        "message":"Welcome to Patient API"
+    })
+
+def patient_api_details(request):
+    return JsonResponse({
+        "patient_id":"P201",
+        "patient_name":"Rahul Sharma",
+        "age":28,
+        "gender":"Male",
+        "disease":"Viral Fever"
+    })
+
+def add_patient(request):
+    if request.method=="POST":
+        return JsonResponse({
+            "message":"Patient Added Successfully"
+        })
+
+def update_patient(request):
+    if request.method=="PUT":
+        return JsonResponse({
+            "message":"Patient Updated Successfully"
+        })
+
+def delete_patient(request):
+    if request.method=="DELETE":
+        return JsonResponse({
+            "message":"Patient Deleted Successfully"
+        })
+
+=====================================================
+Patient/urls.py
+=====================================================
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+
+    path('', views.patient),
+
+    path('details/', views.patient_details),
+
+    path('report/', views.patient_report),
+
+    path('bill/', views.patient_bill),
+
+    path('<int:id>/', views.patient_id),
+
+    path('<str:name>/', views.patient_name),
+
+    path('api/', views.patient_api),
+
+    path('api/details/', views.patient_api_details),
+
+    path('api/add/', views.add_patient),
+
+    path('api/update/', views.update_patient),
+
+    path('api/delete/', views.delete_patient),
+
+]
+
+=====================================================
+Patient Templates
+=====================================================
+
+patient.html
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Patient Home</title>
+</head>
+<body>
+
+<h1>Hospital Management System</h1>
+
+<h2>Welcome to Patient Module</h2>
+
+</body>
+</html>
+
+
+patient_details.html
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Patient Details</title>
+</head>
+<body>
+
+<h2>Patient Details</h2>
+
+<p>Patient ID : P201</p>
+
+<p>Patient Name : Rahul Sharma</p>
+
+<p>Age : 28</p>
+
+<p>Gender : Male</p>
+
+</body>
+</html>
+
+
+patient_report.html
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Medical Report</title>
+</head>
+<body>
+
+<h2>Medical Report</h2>
+
+<p>Disease : Viral Fever</p>
+
+<p>Doctor : Dr. Ramesh Kumar</p>
+
+<p>Room : 203</p>
+
+<p>Status : Recovering</p>
+
+</body>
+</html>
+
+
+patient_bill.html
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Patient Bill</title>
+</head>
+<body>
+
+<h2>Patient Bill</h2>
+
+<p>Consultation : ₹500</p>
+
+<p>Medicine : ₹850</p>
+
+<p>Lab Test : ₹1500</p>
+
+<p>Total : ₹2850</p>
+
+</body>
+</html>
+
+=====================================================
+STEP 5: Project URLs
+=====================================================
+
+Hospital/urls.py
+
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+
+    path('admin/', admin.site.urls),
+
+    path('doctor/', include('Doctor.urls')),
+
+    path('patient/', include('Patient.urls')),
+
+]
+
+=====================================================
+Folder Structure
+=====================================================
+
+Hospital/
+
+│── manage.py
+
+├── Hospital/
+│     settings.py
+│     urls.py
+
+├── Doctor/
+│     views.py
+│     urls.py
+│     templates/
+│          doctor.html
+│          doctor_details.html
+│          doctor_profile.html
+│          doctor_contact.html
+
+└── Patient/
+      views.py
+      urls.py
+      templates/
+           patient.html
+           patient_details.html
+           patient_report.html
+           patient_bill.html
+
+=====================================================
+Run Commands
+=====================================================
+
+python manage.py makemigrations
+
+python manage.py migrate
+
+python manage.py runserver
+
+=====================================================
+Output URLs
+=====================================================
+
+Templates
+
+http://127.0.0.1:8000/doctor/
+
+http://127.0.0.1:8000/doctor/details/
+
+http://127.0.0.1:8000/doctor/profile/
+
+http://127.0.0.1:8000/doctor/contact/
+
+http://127.0.0.1:8000/patient/
+
+http://127.0.0.1:8000/patient/details/
+
+http://127.0.0.1:8000/patient/report/
+
+http://127.0.0.1:8000/patient/bill/
+
+Dynamic URLs
+
+http://127.0.0.1:8000/doctor/101/
+
+http://127.0.0.1:8000/doctor/Ramesh/
+
+http://127.0.0.1:8000/patient/201/
+
+http://127.0.0.1:8000/patient/Rahul/
+
+REST APIs
+
+GET     /doctor/api/
+
+GET     /doctor/api/details/
+
+POST    /doctor/api/add/
+
+PUT     /doctor/api/update/
+
+DELETE  /doctor/api/delete/
+
+GET     /patient/api/
+
+GET     /patient/api/details/
+
+POST    /patient/api/add/
+
+PUT     /patient/api/update/
+
+DELETE  /patient/api/delete/
+
